@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Op. 0zong</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="shell" id="shell">
+
+  <header class="titlebar">
+    <svg class="mark" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M7 4c-2 3-2 9 1 13M17 4c2 3 2 9-1 13M8 17h8M10 5v12M12 4.5v12.5M14 5v12" />
+      <circle cx="7" cy="4" r="1.3"/><circle cx="17" cy="4" r="1.3"/>
+    </svg>
+    <span class="brand">Op. 0zong</span>
+    <div class="winbtns">
+      <button class="wbtn" id="pinBtn" title="항상 위에 두기" aria-pressed="true">
+        <svg viewBox="0 0 16 16"><path d="M8 1.8l2 3.4 3.6.8-2.5 2.7.4 3.7L8 10.9l-3.5 1.5.4-3.7L2.4 6l3.6-.8z"/></svg>
+      </button>
+      <button class="wbtn" id="miniBtn" title="작은 팝업으로"><svg viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="9" rx="2"/><path d="M8.5 9.5h3"/></svg></button>
+      <button class="wbtn" id="hideBtn" title="트레이로 숨기기 (계속 연주돼요)"><svg viewBox="0 0 16 16"><path d="M4 8.5h8"/></svg></button>
+    </div>
+  </header>
+
+  <section class="now">
+    <button class="power" id="power" role="switch" aria-checked="false" title="켜기/끄기 (Ctrl+Alt+S)">
+      <span class="power-track"><span class="power-knob"><svg viewBox="0 0 12 16"><path d="M8.5 1.5v9.2a2.4 2 0 1 1-1.2-1.7V1.5z"/></svg></span></span>
+      <span class="power-label" id="powerLabel">꺼짐</span>
+    </button>
+    <button class="piece" id="pieceBtn" title="곡 바꾸기">
+      <span class="piece-title" id="songTitle">—</span>
+      <span class="piece-sub" id="songSub"></span>
+      <svg class="chev" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3"/></svg>
+    </button>
+    <span class="mini-kpm" id="miniKpm"></span>
+    <button class="wbtn expand" id="expandBtn" title="크게 보기"><svg viewBox="0 0 16 16"><path d="M9.5 3.5h3v3M6.5 12.5h-3v-3M12.5 3.5L9 7M3.5 12.5L7 9"/></svg></button>
+  </section>
+
+  <section class="stage" id="stage" aria-hidden="true">
+    <svg class="staff" viewBox="0 0 100 40" preserveAspectRatio="none">
+      <line x1="0" x2="100" y1="8" y2="8"/><line x1="0" x2="100" y1="14" y2="14"/>
+      <line x1="0" x2="100" y1="20" y2="20"/><line x1="0" x2="100" y1="26" y2="26"/>
+      <line x1="0" x2="100" y1="32" y2="32"/>
+    </svg>
+    <p class="hint" id="hint">켜고 아무 창에서나 타자를 쳐 보세요</p>
+    <div class="strike-glow" id="strikeGlow"></div>
+    <div class="flight" id="flight"></div>
+    <div class="thread"><div class="thread-fill" id="progress"></div></div>
+  </section>
+
+  <section class="tempo" aria-label="타속">
+    <div class="meter" title="지금 치고 있는 속도">
+      <span class="meter-num" id="kpm">0</span>
+      <span class="meter-unit">지금<br>타/분</span>
+    </div>
+    <div class="gauge">
+      <input type="range" id="pace" min="100" max="800" step="10" value="300" aria-label="내 평소 타속 (기준 타속)">
+      <div class="gauge-live" id="gaugeLive" aria-hidden="true"></div>
+      <div class="gauge-scale" aria-hidden="true"><span>100</span><span>300</span><span>500</span><span>800</span></div>
+    </div>
+    <div class="pace-read" title="이 속도로 치면 곡이 원래 빠르기로 연주돼요">
+      <span class="pace-num" id="paceNum">300</span>
+      <span class="meter-unit">내 타속<br>타/분</span>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="seg" role="radiogroup" aria-label="연주 방식">
+      <span class="seg-pill" id="segPill" aria-hidden="true"></span>
+      <button role="radio" data-mode="strike" aria-checked="true" title="키를 칠 때마다 그 순간 강세 음이 울려요">타건</button>
+      <button role="radio" data-mode="flow" aria-checked="false" title="치는 속도에 맞춰 곡이 이어서 흘러요">흐름</button>
+    </div>
+    <div class="match">
+      <button class="matchbtn" id="matchBtn" aria-describedby="matchTip">내 속도로 맞추기</button>
+      <div class="tip" id="matchTip" role="tooltip">
+        <p class="tip-title">지금 치는 속도를 내 타속으로 저장해요</p>
+        <p class="tip-how">최근에 친 키 사이 간격을 최대 60개 모아 <b>가운데 값</b>(중간값)을 써요. 너무 빠르거나 느린 몇 번은 결과에 거의 영향을 주지 않아요.</p>
+        <p class="tip-calc" id="tipCalc"></p>
+      </div>
+    </div>
+    <label class="vol" title="음량">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path class="spk" d="M2.5 6h2.2L8 3.2v9.6L4.7 10H2.5z"/><path class="wave" d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.4 3.8a6 6 0 0 1 0 8.4"/></svg>
+      <input type="range" id="volume" min="0" max="100" value="70" aria-label="음량">
+    </label>
+  </section>
+
+  <div class="keyboard" id="keyboard"></div>
+
+  <footer class="sign">만든 사람 <span class="sign-name">0zong</span></footer>
+
+  <!-- Song drawer -->
+  <div class="scrim" id="scrim" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="곡 선택" hidden>
+    <div class="drawer-head">
+      <input type="search" id="search" placeholder="곡 이름이나 작곡가로 찾기" autocomplete="off" spellcheck="false">
+      <button class="wbtn" id="drawerClose" title="닫기"><svg viewBox="0 0 16 16"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button>
+    </div>
+    <ul class="songlist" id="songlist"></ul>
+    <div class="drawer-foot">
+      <button class="addbtn" id="addBtn">
+        <svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg>
+        MIDI 파일 추가
+      </button>
+      <button class="linkbtn" id="findBtn">무료 악보 MIDI 찾기</button>
+    </div>
+    <p class="credit">연주 데이터 Bernd Krüger, <a href="https://www.piano-midi.de" target="_blank" rel="noopener">piano-midi.de</a> (CC BY-SA 3.0 DE) · 골드베르크 변주곡 Mutopia Project (CC BY-SA 3.0) · 피아노 음원 Salamander Grand Piano, Alexander Holm (CC BY 3.0)</p>
+    <div class="drop" id="dropHint">여기에 .mid 파일을 놓으세요</div>
+    <input type="file" id="fileInput" accept=".mid,.midi,audio/midi" multiple hidden>
+  </aside>
+
+  <div class="toast" id="toast" role="status"></div>
+</div>
+
+<script src="vendor/anime.umd.min.js"></script>
+<script src="vendor/motion.js"></script>
+<script src="vendor/Tone.js"></script>
+<script src="vendor/Midi.js"></script>
+<script src="songs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

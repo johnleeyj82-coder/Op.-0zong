@@ -1,0 +1,75 @@
+{
+  "name": "op-0zong",
+  "productName": "Op. 0zong",
+  "version": "1.3.0",
+  "description": "타자를 치는 순간 클래식 피아노 곡이 울리는 트레이 상주 앱 — made by 0zong",
+  "main": "main.js",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac"
+  },
+  "dependencies": {
+    "uiohook-napi": "^1.5.5"
+  },
+  "devDependencies": {
+    "@tonejs/midi": "^2.0.28",
+    "electron": "^45.4.1",
+    "electron-builder": "^25.1.8",
+    "png-to-ico": "^3.0.2",
+    "resedit": "^2.0.3"
+  },
+  "build": {
+    "appId": "app.op0zong",
+    "productName": "Op. 0zong",
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "build/icon.png",
+      "build/tray.png"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "signAndEditExecutable": false,
+      "artifactName": "Op. 0zong ${version} Windows.${ext}"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "build/icon.png",
+      "category": "public.app-category.music"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Op. 0zong",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "artifactName": "Op. 0zong Setup ${version}.${ext}"
+    },
+    "afterPack": "build/afterPack.js",
+    "npmRebuild": false,
+    "portable": {
+      "artifactName": "Op. 0zong ${version} Portable.${ext}"
+    }
+  },
+  "author": "0zong"
+}
